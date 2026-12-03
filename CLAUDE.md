@@ -50,6 +50,12 @@ Stack: React 19 + Vite 6 (JavaScript, no TypeScript), Tailwind CSS v4 via `@tail
 - Forms validate from the form values (not only `touched`) so the first submit is checked, and use a `savingRef` guard against double submit. Project and category names are unique (case-insensitive). Forms default to "Senza categoria" (offered as the last category option) and keep the current project/list option even if it is completed/archived.
 - Shared hooks: `useListActions`, `useTaskActions`, `useProjectActions`, `useCreateActions`. Pickers (`IconPicker`, `TonePicker`) offer design-system tones only; icons come from the `ICONS` registry in `lib/icons.js` (keys are stored in data: never rename or remove one). `Dropdown` and `Modal` render in portals; `Modal` becomes a bottom sheet on mobile and Esc only closes the topmost one. `FilterChips` always wraps (no hidden horizontal scroll).
 
+## Android app (Capacitor)
+
+- `npm run build:android` (Vite `--mode android` → `base: './'`), `npm run cap:sync`, `npm run android:apk` → `android/app/build/outputs/apk/debug/app-debug.apk`. App ID `com.listify.app`; the WebView origin `https://localhost` holds the app's LocalStorage: never change `server.androidScheme`/`hostname`. Debug builds are signed with `android/keystores/listify-debug.keystore` so updates install over existing data.
+- Native-only code lives in `src/native/` and is loaded with dynamic imports guarded by `isNativeApp()`; the web build never loads it. Don't return a Capacitor plugin proxy from a Promise (it exposes a fake `then`).
+- Phone calendar sync (Settings → "Calendario del telefono", app only): one way, Listify → device calendar, via the local plugin `ListifyCalendarPlugin.java` (registered in `MainActivity`). `CalendarSyncContext` queues all calendar operations; `lib/calendarSync.js` maps dated tasks/events to entries and diffs them against `listify_calendar_sync` (`storage/calendarSyncRepository.js`: device state, not part of the archive or backups). Only events whose ids Listify stored are ever updated or deleted.
+
 ## Gotchas
 
 - There's no `tailwind-merge`: passing `hidden` to a component whose base class sets `inline-flex` (Button, IconTile, Tag) does **not** hide it. Use `max-sm:hidden` / `max-md:hidden` or a wrapper element.

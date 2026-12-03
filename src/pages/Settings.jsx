@@ -4,6 +4,8 @@ import { useTheme } from '../context/ThemeContext'
 import { useUI } from '../context/UIContext'
 import { useData } from '../context/DataContext'
 import { DataSection } from '../components/settings/DataSection'
+import { CalendarSection } from '../components/settings/CalendarSection'
+import { useCalendarSync } from '../context/CalendarSyncContext'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
 import { Switch } from '../components/ui/Switch'
 import { PageHeader } from '../components/layout/PageHeader'
@@ -26,6 +28,7 @@ export default function Settings() {
   const { preference, resolved, setPreference } = useTheme()
   const ui = useUI()
   const { storage } = useData()
+  const calendarSync = useCalendarSync()
 
   return (
     <div>
@@ -101,6 +104,13 @@ export default function Settings() {
             </Row>
           </div>
         </Section>
+
+        {/* Calendario del telefono: solo nell'app Android */}
+        {calendarSync.available && (
+          <Section title="Calendario del telefono" description="Ritrova eventi e attività di Listify nell’app Calendario del telefono.">
+            <CalendarSection />
+          </Section>
+        )}
 
         {/* Dati e backup */}
         <Section title="Dati e backup" description="I dati sono salvati solo su questo dispositivo. Esporta un backup per conservarli o trasferirli.">
