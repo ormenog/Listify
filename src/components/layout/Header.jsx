@@ -21,6 +21,13 @@ export function Header() {
 
   useEffect(() => setMobileSearch(false), [pathname])
 
+  // Widget "Azioni rapide" → Cerca (solo app Android)
+  useEffect(() => {
+    const open = () => setMobileSearch(true)
+    window.addEventListener('listify:open-search', open)
+    return () => window.removeEventListener('listify:open-search', open)
+  }, [])
+
   return (
     <header className="sticky top-0 z-30 h-[calc(60px+env(safe-area-inset-top))] border-b border-border bg-bg/85 pt-[env(safe-area-inset-top)] backdrop-blur-md md:h-[calc(68px+env(safe-area-inset-top))]">
       <div className="mx-auto flex h-full max-w-[1240px] items-center gap-3 px-4 md:px-6 lg:px-8">

@@ -29,6 +29,13 @@ android {
             }
         }
     }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            // Facoltativo: -DwidgetSnapshot=<file> prova i widget con un riepilogo generato dall'app
+            all { systemProperty 'widgetSnapshot', System.getProperty('widgetSnapshot', '') }
+        }
+    }
     buildTypes {
         debug {
             if (projectDebugKeystore.exists()) {
@@ -55,6 +62,9 @@ dependencies {
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
     testImplementation "junit:junit:$junitVersion"
+    // Test dei widget senza telefono (simulatore Android nella JVM)
+    testImplementation "org.robolectric:robolectric:4.14.1"
+    testImplementation "androidx.test:core:1.6.1"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')

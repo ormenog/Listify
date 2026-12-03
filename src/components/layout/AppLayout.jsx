@@ -11,6 +11,7 @@ import { BottomNavigation } from './BottomNavigation'
 import { Header } from './Header'
 import { Sidebar } from './Sidebar'
 import { ErrorBoundary } from '../ui/ErrorBoundary'
+import { WidgetBridge } from '../../native/WidgetBridge'
 
 /**
  * Layout ibrido:
@@ -62,6 +63,7 @@ export function AppLayout() {
       <TaskFormModal />
       <ProjectFormModal />
       <MobileSheets />
+      <WidgetBridge />
     </div>
   )
 }

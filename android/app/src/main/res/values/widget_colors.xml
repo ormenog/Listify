@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Widget: tema chiaro (stessi valori dei token di src/index.css) -->
+    <color name="w_surface">#FFFFFF</color>
+    <color name="w_surface2">#F0EDF7</color>
+    <color name="w_ink">#332B48</color>
+    <color name="w_muted">#817A91</color>
+    <color name="w_primary">#8270B9</color>
+    <color name="w_primary_soft">#E9E4F7</color>
+    <color name="w_primary_ink">#6A59A3</color>
+    <color name="w_on_primary">#FFFFFF</color>
+    <color name="w_line">#DDD7E7</color>
+    <color name="w_dots">#D9A34A</color>
+    <color name="c_lavender">#8270B9</color>
+    <color name="c_sage">#5C9B78</color>
+    <color name="c_amber">#D9A34A</color>
+    <color name="c_rose">#D66D76</color>
+    <color name="c_sky">#7295C7</color>
+    <color name="c_plum">#A0709D</color>
+    <color name="c_teal">#4F9A94</color>
+    <color name="c_indigo">#6C7CC4</color>
+</resources>

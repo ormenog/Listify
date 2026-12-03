@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_today_label">Oggi</string>
+    <string name="widget_today_desc">Gli impegni di oggi ancora da fare</string>
+    <string name="widget_next_label">Prossimo evento</string>
+    <string name="widget_next_desc">Il prossimo evento con conto alla rovescia</string>
+    <string name="widget_quick_label">Azioni rapide</string>
+    <string name="widget_quick_desc">Nuova attività, evento, lista e ricerca</string>
+    <string name="widget_project_label">Progetto</string>
+    <string name="widget_project_desc">Avanzamento e giorni di un progetto</string>
+    <string name="widget_week_label">Settimana</string>
+    <string name="widget_week_desc">La settimana con gli impegni di ogni giorno</string>
+    <string name="widget_list_label">Lista</string>
+    <string name="widget_list_desc">Una lista da spuntare dalla Home</string>
+    <string name="widget_no_data">Apri Listify per caricare i tuoi dati</string>
+    <string name="widget_today_empty">Nessun impegno per oggi</string>
+    <string name="widget_next_empty">Nessun evento in programma</string>
+    <string name="widget_project_missing">Progetto non trovato</string>
+    <string name="widget_project_no_units">Nessuna attività</string>
+    <string name="widget_list_title">Lista</string>
+    <string name="widget_list_missing">Lista non trovata: rimuovi il widget e aggiungilo di nuovo</string>
+    <string name="widget_list_empty">Lista vuota</string>
+    <string name="widget_pick_project">Scegli un progetto</string>
+    <string name="widget_pick_list">Scegli una lista</string>
+    <string name="widget_pick_project_empty">Non hai ancora progetti: creane uno in Listify.</string>
+    <string name="widget_pick_list_empty">Non hai ancora liste: creane una in Listify.</string>
+    <string name="widget_today_title">Oggi</string>
+    <string name="widget_next_title">Prossimo</string>
+    <string name="widget_project_title">Progetto</string>
+    <string name="widget_quick_task">Attività</string>
+    <string name="widget_quick_event">Evento</string>
+    <string name="widget_quick_list">Lista</string>
+    <string name="widget_quick_search">Cerca</string>
+</resources>
